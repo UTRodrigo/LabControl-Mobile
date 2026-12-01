@@ -4,8 +4,10 @@ import {
   Pressable,
   StyleSheet,
   Alert,
+  ScrollView
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { router } from 'expo-router';
 
 import { useAuth } from '../context/AuthContext';
 import { Colors } from '../constants/colors';
@@ -36,7 +38,7 @@ export default function HomeScreen() {
 
       <View style={styles.accentLine} />
 
-      <View style={styles.content}>
+      <ScrollView contentContainerStyle={styles.content}>
         <Text style={styles.welcome}>
           Bienvenido, {user.nombre}
         </Text>
@@ -59,6 +61,34 @@ export default function HomeScreen() {
           <Text style={styles.role}>{user.rol}</Text>
         </View>
 
+        <View style={styles.modules}>
+          <Text style={styles.modulesTitle}>
+            Módulos del sistema
+          </Text>
+
+          <Pressable
+            style={styles.moduleCard}
+            onPress={() => router.push('/computers')}
+          >
+            <Text style={styles.moduleTag}>
+              INVENTARIO
+            </Text>
+
+            <Text style={styles.moduleTitle}>
+              Computadoras
+            </Text>
+
+            <Text style={styles.moduleDescription}>
+              Consulta los equipos, laboratorios y estados
+              de disponibilidad.
+            </Text>
+
+            <Text style={styles.moduleLink}>
+              Ver computadoras →
+            </Text>
+          </Pressable>
+        </View>
+
         <Pressable
           style={styles.logoutButton}
           onPress={handleLogout}
@@ -67,7 +97,7 @@ export default function HomeScreen() {
             Cerrar sesión
           </Text>
         </Pressable>
-      </View>
+      </ScrollView>
     </SafeAreaView>
   );
 }
@@ -144,5 +174,45 @@ const styles = StyleSheet.create({
     color: Colors.white,
     fontSize: 16,
     fontWeight: 'bold',
+  },
+
+  modules: {
+    marginTop: 25,
+  },
+  modulesTitle: {
+    color: Colors.primary,
+    fontSize: 20,
+    fontWeight: 'bold',
+    marginBottom: 12,
+  },
+  moduleCard: {
+    backgroundColor: Colors.surface,
+    borderWidth: 1,
+    borderColor: Colors.border,
+    borderTopWidth: 4,
+    borderTopColor: Colors.primary,
+    borderRadius: 10,
+    padding: 18,
+  },
+  moduleTag: {
+    color: Colors.success,
+    fontSize: 11,
+    fontWeight: 'bold',
+    letterSpacing: 1,
+  },
+  moduleTitle: {
+    color: Colors.primary,
+    fontSize: 20,
+    fontWeight: 'bold',
+    marginVertical: 8,
+  },
+  moduleDescription: {
+    color: Colors.textSecondary,
+    fontSize: 14,
+  },
+  moduleLink: {
+    color: Colors.secondary,
+    fontWeight: 'bold',
+    marginTop: 15,
   },
 });

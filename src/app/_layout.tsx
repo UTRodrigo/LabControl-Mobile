@@ -60,6 +60,7 @@ function RootNavigator() {
       <Stack.Protected guard={isAuthenticated}>
         <Stack.Screen name="index" />
         <Stack.Screen name="explore" />
+        <Stack.Screen name="computers" />
       </Stack.Protected>
     </Stack>
   );
