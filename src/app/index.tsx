@@ -135,6 +135,32 @@ export default function HomeScreen() {
               Ver asignaciones →
             </Text>
           </Pressable>
+
+
+          {user.rol === 'ADMIN' && (
+            <Pressable
+              style={[styles.moduleCard, { marginTop: 15 }]}
+              onPress={() => router.push('/users')}
+            >
+              <Text style={styles.moduleTag}>
+                ADMINISTRACIÓN
+              </Text>
+
+              <Text style={styles.moduleTitle}>
+                Gestión de usuarios
+              </Text>
+
+              <Text style={styles.moduleDescription}>
+                Consulta los usuarios registrados y administra
+                sus roles dentro del sistema.
+              </Text>
+
+              <Text style={styles.moduleLink}>
+                Ver usuarios →
+              </Text>
+            </Pressable>
+          )}
+
         </View>
 
         <Pressable

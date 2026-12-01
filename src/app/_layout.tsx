@@ -24,6 +24,7 @@ function RootNavigator() {
   const { user, loading } = useAuth();
 
   const isAuthenticated = !!user;
+  const isAdmin = user?.rol === 'ADMIN';
 
   // Esperar mientras se verifica la sesión
   if (loading) {
@@ -63,6 +64,10 @@ function RootNavigator() {
         <Stack.Screen name="computers" />
         <Stack.Screen name="equipment" />
         <Stack.Screen name="assignments" />
+
+        <Stack.Protected guard={isAdmin}>
+          <Stack.Screen name="users" />
+        </Stack.Protected>
       </Stack.Protected>
     </Stack>
   );
