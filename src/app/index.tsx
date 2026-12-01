@@ -87,6 +87,28 @@ export default function HomeScreen() {
               Ver computadoras →
             </Text>
           </Pressable>
+
+          <Pressable
+            style={[styles.moduleCard, { marginTop: 15 }]}
+            onPress={() => router.push('/equipment')}
+          >
+            <Text style={styles.moduleTag}>
+              INVENTARIO
+            </Text>
+
+            <Text style={styles.moduleTitle}>
+              Periféricos
+            </Text>
+
+            <Text style={styles.moduleDescription}>
+              Consulta los equipos complementarios,
+              sus características y estados.
+            </Text>
+
+            <Text style={styles.moduleLink}>
+              Ver periféricos →
+            </Text>
+          </Pressable>
         </View>
 
         <Pressable
