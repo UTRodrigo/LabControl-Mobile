@@ -62,6 +62,7 @@ function RootNavigator() {
         <Stack.Screen name="explore" />
         <Stack.Screen name="computers" />
         <Stack.Screen name="equipment" />
+        <Stack.Screen name="assignments" />
       </Stack.Protected>
     </Stack>
   );
