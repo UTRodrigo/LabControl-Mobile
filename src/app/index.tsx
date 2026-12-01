@@ -109,6 +109,32 @@ export default function HomeScreen() {
               Ver periféricos →
             </Text>
           </Pressable>
+
+
+          <Pressable
+            style={[styles.moduleCard, { marginTop: 15 }]}
+            onPress={() => router.push('/assignments')}
+          >
+            <Text style={styles.moduleTag}>
+              CONTROL DE LABORATORIOS
+            </Text>
+
+            <Text style={styles.moduleTitle}>
+              {user.rol === 'ADMIN'
+                ? 'Monitor de asignaciones'
+                : 'Mi sesión activa'}
+            </Text>
+
+            <Text style={styles.moduleDescription}>
+              {user.rol === 'ADMIN'
+                ? 'Consulta y libera las estaciones ocupadas.'
+                : 'Consulta tu computadora asignada y finaliza tu sesión de laboratorio.'}
+            </Text>
+
+            <Text style={styles.moduleLink}>
+              Ver asignaciones →
+            </Text>
+          </Pressable>
         </View>
 
         <Pressable

@@ -33,6 +33,8 @@ import type {
 
 import ComputerCard from '../components/ComputerCard';
 import ComputerForm from '../components/ComputerForm';
+import AssignmentForm from '../components/AssignmentForm';
+import { createAssignment } from '../services/assignments';
 
 export default function ComputersScreen() {
     const { token, user } = useAuth();
@@ -40,6 +42,8 @@ export default function ComputersScreen() {
 
     const [computers, setComputers] = useState<Computer[]>([]);
     const [labs, setLabs] = useState<string[]>([]);
+    const [selectedComputer, setSelectedComputer] =
+        useState<Computer | null>(null);
 
     const [search, setSearch] = useState('');
     const [laboratorio, setLaboratorio] = useState('');
@@ -226,6 +230,35 @@ export default function ComputersScreen() {
     };
 
 
+    const handleAssignComputer = async (payload: {
+        materia: string;
+        horasUso: number;
+    }) => {
+        if (!token || !user || !selectedComputer) {
+            throw new Error('No existe una sesión válida.');
+        }
+
+        if (selectedComputer.estatus !== 'DISPONIBLE') {
+            throw new Error('La computadora no está disponible.');
+        }
+
+        setSuccess('');
+
+        await createAssignment(token, {
+            computerId: selectedComputer.id,
+            userId: user.id,
+            materia: payload.materia,
+            horasUso: payload.horasUso,
+        });
+
+        setSelectedComputer(null);
+
+        setSuccess('Computadora asignada correctamente.');
+
+        handleRefresh();
+    };
+
+
     return (
         <SafeAreaView style={styles.container}>
             <View style={styles.header}>
@@ -248,6 +281,7 @@ export default function ComputersScreen() {
                         busy={actionBusy || loading || refreshing}
                         onEdit={(computer) => setEditor({ computer })}
                         onChangeStatus={handleChangeStatus}
+                        onAssign={setSelectedComputer}
                     />
                 )}
                 contentContainerStyle={styles.listContent}
@@ -422,6 +456,16 @@ export default function ComputersScreen() {
                     computer={editor.computer}
                     onSave={handleSaveComputer}
                     onClose={() => setEditor(null)}
+                />
+            )}
+
+            {selectedComputer && (
+                <AssignmentForm
+                    mode="assign"
+                    title={selectedComputer.numeroInventario}
+                    subtitle={selectedComputer.laboratorio}
+                    onAssign={handleAssignComputer}
+                    onClose={() => setSelectedComputer(null)}
                 />
             )}
 

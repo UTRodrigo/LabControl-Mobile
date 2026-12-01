@@ -12,6 +12,7 @@ interface ComputerCardProps {
     busy?: boolean;
     onEdit?: (computer: Computer) => void;
     onChangeStatus?: (computer: Computer) => void;
+    onAssign?: (computer: Computer) => void;
 }
 
 const statusColors: Record<
@@ -38,6 +39,7 @@ export default function ComputerCard({
     busy = false,
     onEdit,
     onChangeStatus,
+    onAssign
 }: ComputerCardProps) {
     const status = statusColors[computer.estatus];
     const isOccupied = computer.estatus === 'OCUPADA';
@@ -113,6 +115,20 @@ export default function ComputerCard({
                     </View>
                 )}
             </View>
+
+            {isAvailable && onAssign && (
+                <View style={styles.cardActions}>
+                    <Pressable
+                        style={styles.assignButton}
+                        onPress={() => onAssign(computer)}
+                        disabled={busy}
+                    >
+                        <Text style={styles.assignText}>
+                            Asignar computadora
+                        </Text>
+                    </Pressable>
+                </View>
+            )}
 
             {isAdmin && (
                 <View style={styles.cardActions}>
@@ -282,5 +298,15 @@ const styles = StyleSheet.create({
         color: Colors.textSecondary,
         fontSize: 12,
         textAlign: 'center',
+    },
+    assignButton: {
+        backgroundColor: Colors.primary,
+        padding: 13,
+        borderRadius: 8,
+        alignItems: 'center',
+    },
+    assignText: {
+        color: Colors.white,
+        fontWeight: 'bold',
     },
 });
