@@ -1,16 +1,18 @@
 {
   "expo": {
-    "name": "LabControl_Mobile",
-    "slug": "LabControl_Mobile",
+    "name": "LabControl",
+    "slug": "labcontrol",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "labcontrolmobile",
-    "userInterfaceStyle": "automatic",
+    "userInterfaceStyle": "light",
     "ios": {
       "icon": "./assets/expo.icon"
     },
     "android": {
+      "package": "com.utr.labcontrol",
+      "versionCode": 1,
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
@@ -28,7 +30,7 @@
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#208AEF",
+          "backgroundColor": "#173A70",
           "image": "./assets/images/splash-icon.png",
           "imageWidth": 76
         }

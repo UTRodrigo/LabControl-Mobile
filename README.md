@@ -1,56 +1,117 @@
-# Welcome to your Expo app 👋
+# LabControl Mobile
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Sistema de Control de Laboratorios de Cómputo.
 
-## Get started
+Proyecto Final Integrador Transversal — Universidad Tecnológica El Retoño (UTR).
 
-1. Install dependencies
+## Desarrollador
 
-   ```bash
-   npm install
-   ```
+- Rodrigo Zamacona De la Concha
+- ID: 4256
+- Ingeniería en Desarrollo y Gestión de Software
+- 9.º Cuatrimestre
 
-2. Start the app
+## Descripción
 
-   ```bash
-   npx expo start
-   ```
+Aplicación móvil desarrollada para la consulta, administración y asignación de equipos de cómputo en laboratorios universitarios. Consume una API REST compartida con LabControl Web.
 
-In the output, you'll find options to open the app in a
+## Tecnologías
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+- React Native
+- Expo
+- Expo Router
+- TypeScript
+- Expo SecureStore
+- REST API y JWT
+- Android SDK y Gradle
+- Git y GitHub
 
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+## Funcionalidades
 
-## Get a fresh project
+- Registro e inicio de sesión.
+- Autenticación mediante doble token.
+- Almacenamiento seguro de sesión.
+- Navegación protegida y control de roles.
+- Catálogo de computadoras y periféricos.
+- Búsqueda y filtros.
+- Registro y administración de computadoras.
+- Registro de periféricos.
+- Asignación y liberación de computadoras.
+- Reporte de fallas y mantenimiento.
+- Monitor de asignaciones para administradores.
+- Gestión de usuarios y roles.
 
-When you're ready, run:
+## Instalación
 
 ```bash
-npm run reset-project
+npm ci
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+Crear un archivo `.env` tomando como referencia `.env.example` y configurar las variables proporcionadas para el proyecto.
 
-### Other setup steps
+## Variables de entorno
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+- `EXPO_PUBLIC_API_BASE_URL`
+- `EXPO_PUBLIC_API_APP_TOKEN`
 
-## Learn more
+## Ejecución en desarrollo
 
-To learn more about developing your project with Expo, look at the following resources:
+```bash
+npx expo start
+```
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+## Validación del código
 
-## Join the community
+```bash
+npm run lint
+npx tsc --noEmit
+```
 
-Join our community of developers creating universal apps.
+## Compilación local del APK
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+La aplicación fue compilada localmente en Windows mediante Expo Prebuild, Android SDK y Gradle, sin utilizar EAS Build en la nube.
+
+Configuración utilizada:
+
+- JDK 17 (Eclipse Temurin).
+- Android SDK.
+- Gradle 9.4.1.
+- CMake 3.31.6.
+- Ninja 1.12.1.
+
+Para resolver los problemas de longitud de rutas en Windows se habilitó el soporte de rutas largas y se utilizó una copia del proyecto en `C:\LC`, fuera de OneDrive.
+
+Generar el proyecto nativo:
+
+```powershell
+npx expo prebuild --platform android
+```
+
+Agregar la siguiente propiedad al archivo generado `android/gradle.properties`:
+
+```properties
+android.cmakeVersion=3.31.6
+```
+
+Compilar desde el directorio Android:
+
+```powershell
+cd android
+.\gradlew.bat assembleRelease
+```
+
+El APK se genera en:
+
+`android/app/build/outputs/apk/release/app-release.apk`
+
+La compilación académica utiliza la firma de depuración configurada en la variante Release.
+
+El APK generado fue instalado y probado en un dispositivo físico Android.
+
+## Control de versiones
+
+Metodología GitFlow mediante ramas `main`, `develop`, `feature/*` y `fix/*`, con commits y Pull Requests documentados.
+
+## Aplicación web
+
+https://github.com/UTRodrigo/LabControl-Web
